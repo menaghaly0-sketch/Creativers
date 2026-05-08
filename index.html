@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creativers Agency — Creative + Controversy</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--g:#AFD136;--gd:rgba(175,209,54,.13);--gg:rgba(175,209,54,.4)}
+body{background:#000;color:#fff;font-family:'Montserrat',sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+img{display:block;max-width:100%}
+
+/* CURSOR */
+.cursor{width:10px;height:10px;background:var(--g);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:difference;transition:width .2s,height .2s}
+.cursor-f{width:32px;height:32px;border:1px solid rgba(175,209,54,.5);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s}
+
+/* NAV */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:20px 60px;transition:background .4s,padding .4s}
+.navbar.scrolled{background:rgba(0,0,0,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:14px 60px;border-bottom:1px solid rgba(175,209,54,.08)}
+.nav-logo svg{height:38px;width:auto}
+.nav-links{display:flex;gap:36px}
+.nav-links a{font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.55);transition:color .25s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--g);transition:width .3s}
+.nav-links a:hover{color:#fff}
+.nav-links a:hover::after{width:100%}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:6px;cursor:pointer}
+.nav-hamburger span{display:block;width:22px;height:1.5px;background:#fff;transition:transform .3s,opacity .3s}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.blob-wrap{position:absolute;inset:0;pointer-events:none;z-index:0}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);will-change:transform}
+.blob1{width:750px;height:750px;background:radial-gradient(circle,rgba(175,209,54,.38) 0%,transparent 70%);top:-20%;left:-15%}
+.blob2{width:550px;height:550px;background:radial-gradient(circle,rgba(140,190,20,.32) 0%,transparent 70%);bottom:-10%;right:5%}
+.blob3{width:450px;height:450px;background:radial-gradient(circle,rgba(175,209,54,.18) 0%,transparent 70%);top:20%;left:35%}
+.hero-noise{position:absolute;inset:0;z-index:1;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px;animation:grain 8s steps(2) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-2%,-3%)}50%{transform:translate(3%,2%)}75%{transform:translate(-1%,3%)}}
+.hero-left{position:relative;z-index:10;padding:120px 48px 80px 60px}
+.hero-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:28px;opacity:0;animation:up .8s .1s forwards}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--g)}
+.hero-eyebrow span{font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:rgba(175,209,54,.7)}
+.hero-hl{font-size:clamp(52px,5.5vw,82px);font-weight:900;line-height:.92;letter-spacing:-.025em;text-transform:uppercase;margin-bottom:30px;opacity:0;animation:up .8s .2s forwards}
+.hero-hl em{font-style:italic;color:var(--g)}
+.hero-sub{font-size:clamp(15px,1.3vw,18px);font-weight:400;color:rgba(255,255,255,.55);line-height:1.85;margin-bottom:48px;max-width:400px;opacity:0;animation:up .8s .35s forwards}
+.hero-actions{display:flex;align-items:center;gap:28px;opacity:0;animation:up .8s .5s forwards}
+.btn{display:inline-block;background:var(--g);color:#000;font-family:'Montserrat',sans-serif;font-weight:800;font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:16px 36px;transition:box-shadow .3s,transform .2s;cursor:pointer;border:none}
+.btn:hover{box-shadow:0 0 32px var(--gg);transform:translateY(-2px)}
+.hero-link{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.38);display:flex;align-items:center;gap:8px;transition:color .25s}
+.hero-link:hover{color:var(--g)}
+.hero-right{position:relative;z-index:10;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;padding:120px 60px 80px 0}
+.hero-big-text{font-size:clamp(70px,9vw,130px);font-weight:900;font-style:italic;line-height:.9;letter-spacing:-.04em;text-transform:uppercase;user-select:none;pointer-events:none;text-align:right}
+.hbt1{color:rgba(255,255,255,.04)}
+.hbt2{color:rgba(175,209,54,.06);margin:6px 0}
+.hbt3{color:rgba(255,255,255,.03)}
+.hero-stats{display:flex;flex-direction:column;gap:12px;margin-top:40px;opacity:0;animation:up .8s .6s forwards;align-self:flex-end}
+.stat-card{background:rgba(8,8,8,.88);border:1px solid rgba(175,209,54,.22);padding:16px 24px;backdrop-filter:blur(10px);transition:border-color .3s,transform .3s}
+.stat-card:hover{border-color:var(--g);transform:translateX(-4px)}
+.stat-num{font-size:28px;font-weight:900;color:var(--g);line-height:1;margin-bottom:3px}
+.stat-lbl{font-size:9px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+.hero-scroll{position:absolute;bottom:36px;left:60px;z-index:10;display:flex;align-items:center;gap:10px;font-size:9px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.2);opacity:0;animation:up .8s .8s forwards}
+.hero-scroll::before{content:'';display:block;width:1px;height:44px;background:linear-gradient(to bottom,transparent,rgba(175,209,54,.5));animation:spulse 2s ease-in-out infinite}
+@keyframes spulse{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* DIVIDER */
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(175,209,54,.18),transparent);margin:0 60px}
+
+/* SECTION COMMONS */
+.sec{padding:90px 60px;position:relative;overflow:hidden}
+.sec-num{display:block;font-size:10px;font-weight:700;letter-spacing:.3em;color:rgba(175,209,54,.5);text-transform:uppercase;margin-bottom:16px}
+.sec-title{font-size:clamp(44px,5.5vw,74px);font-weight:900;line-height:.95;letter-spacing:-.025em;text-transform:uppercase;margin-bottom:52px}
+.green{color:var(--g)}
+.bg-blob{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0}
+.bg-word{position:absolute;font-family:'Montserrat',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.04em;line-height:1;pointer-events:none;user-select:none;z-index:0}
+.sec-content{position:relative;z-index:1}
+/* section green tint base */
+.sec::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(175,209,54,.04) 0%,transparent 40%);pointer-events:none;z-index:0}
+#partners::after{display:none}
+#partners{background:#000}
+
+/* REVEAL */
+.rev{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0s)}
+.rev.vis{opacity:1;transform:translateY(0)}
+
+/* WORK */
+.work-tabs{display:flex;margin-bottom:36px;border-bottom:1px solid rgba(255,255,255,.07)}
+.wtab{background:none;border:none;color:rgba(255,255,255,.35);font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:13px 24px 13px 0;margin-right:20px;position:relative;cursor:pointer;transition:color .25s}
+.wtab::after{content:'';position:absolute;bottom:-1px;left:0;width:0;height:2px;background:var(--g);transition:width .3s}
+.wtab.active{color:#fff}
+.wtab.active::after{width:100%}
+.wpanel{display:none}
+.wpanel.active{display:block}
+.work-intro{font-size:clamp(16px,1.4vw,19px);font-weight:400;color:rgba(255,255,255,.55);line-height:1.8;margin-bottom:32px;max-width:560px}
+.social-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ph-card{aspect-ratio:1;background:#080808;border:1px solid rgba(175,209,54,.2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(175,209,54,.4);transition:border-color .3s,transform .3s;overflow:hidden;position:relative}
+.ph-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph-card:hover{border-color:var(--g);transform:scale(.98)}
+.brand-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.brand-card{background:#080808;border:1px solid rgba(255,255,255,.05);padding:28px;transition:border-color .3s,transform .35s}
+.brand-card:hover{border-color:rgba(175,209,54,.3);transform:translateY(-4px)}
+.brand-lbl{font-size:10px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--g);display:block;margin-bottom:12px}
+.brand-img-wrap{aspect-ratio:16/9;background:#111;margin-bottom:16px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;letter-spacing:.2em;color:rgba(255,255,255,.15);text-transform:uppercase;overflow:hidden}
+.brand-img-wrap img{width:100%;height:100%;object-fit:cover}
+.brand-name{font-size:16px;font-weight:700;color:rgba(255,255,255,.65)}
+
+/* SERVICES */
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.06)}
+.svc-card{background:#000;padding:36px 28px;transition:background .3s;position:relative;overflow:hidden}
+.svc-card::before{content:'';position:absolute;inset:0;background:var(--gd);opacity:0;transition:opacity .3s}
+.svc-card:hover{background:#0a0a0a}
+.svc-card:hover::before{opacity:1}
+.svc-card:hover{box-shadow:inset 0 0 0 1px rgba(175,209,54,.28)}
+.svc-icon{width:42px;height:42px;margin-bottom:22px;position:relative;z-index:1}
+.svc-icon svg{width:100%;height:100%}
+.svc-card h3{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;position:relative;z-index:1}
+.svc-card p{font-size:13px;font-weight:400;color:rgba(255,255,255,.52);line-height:1.7;position:relative;z-index:1}
+
+/* WHY */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.why-card{border:1px solid rgba(175,209,54,.18);padding:38px 30px;transition:border-color .3s,transform .35s,box-shadow .35s;position:relative;overflow:hidden}
+.why-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(175,209,54,.07) 0%,transparent 60%);opacity:0;transition:opacity .4s}
+.why-card:hover{border-color:rgba(175,209,54,.6);transform:translateY(-4px);box-shadow:0 0 32px rgba(175,209,54,.1)}
+.why-card:hover::before{opacity:1}
+.why-ico{width:52px;height:52px;margin-bottom:22px;display:block}
+.why-card h3{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.why-card p{font-size:14px;font-weight:400;color:rgba(255,255,255,.52);line-height:1.7}
+
+/* ABOUT */
+.about-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.about-hl{font-size:clamp(40px,5vw,70px);font-weight:900;line-height:.95;letter-spacing:-.025em;text-transform:uppercase}
+.about-right{position:relative;padding-top:8px}
+.about-bg-n{position:absolute;top:-20px;right:-20px;font-size:clamp(100px,14vw,180px);font-weight:900;line-height:1;color:rgba(175,209,54,.05);pointer-events:none;text-transform:uppercase;letter-spacing:-.04em;font-family:'Montserrat',sans-serif}
+.about-body{font-size:clamp(15px,1.3vw,18px);font-weight:400;color:rgba(255,255,255,.62);line-height:1.9;margin-bottom:22px;position:relative;z-index:1}
+
+/* PARTNERS */
+.partners-sub{font-size:13px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:40px;display:block}
+.marquee-wrap{overflow:hidden;padding:50px 0;background:transparent;position:relative}
+.marquee-wrap::before,.marquee-wrap::after{content:'';position:absolute;top:0;bottom:0;width:140px;z-index:2}
+.marquee-wrap::before{left:0;background:linear-gradient(90deg,#000,transparent)}
+.marquee-wrap::after{right:0;background:linear-gradient(-90deg,#000,transparent)}
+.marquee-track{display:flex;gap:110px;width:max-content;animation:marquee 32s linear infinite;align-items:center}
+.marquee-wrap:hover .marquee-track{animation-play-state:paused}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.m-item{flex-shrink:0;height:80px;display:flex;align-items:center;justify-content:center;min-width:160px}
+.m-item img{height:80px;width:auto;max-width:220px;opacity:.75;transition:opacity .3s;object-fit:contain}
+.m-item:hover img{opacity:1}
+.logo-ph{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.18);padding:8px 22px;border:1px solid rgba(255,255,255,.08)}
+
+/* CONTACT */
+.contact-sec{text-align:center;position:relative;overflow:hidden}
+.contact-hl{font-size:clamp(48px,8vw,112px);font-weight:900;line-height:.9;letter-spacing:-.03em;text-transform:uppercase;margin-bottom:22px}
+.contact-sub{font-size:clamp(15px,1.3vw,18px);font-weight:400;color:rgba(255,255,255,.42);line-height:1.75;margin-bottom:48px;max-width:420px;margin-left:auto;margin-right:auto}
+.btn-cta{display:inline-block;font-size:12px;padding:18px 52px;box-shadow:0 0 40px rgba(175,209,54,.22);margin-bottom:60px}
+.contact-details{display:flex;flex-direction:column;gap:14px;align-items:center;margin-bottom:48px}
+.c-item{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:rgba(255,255,255,.42)}
+.c-item a:hover{color:var(--g)}
+.social-row{display:flex;gap:16px;justify-content:center}
+.soc-lnk{width:52px;height:52px;border:1.5px solid rgba(175,209,54,.35);display:flex;align-items:center;justify-content:center;color:var(--g);background:rgba(175,209,54,.06);transition:all .25s;position:relative;overflow:hidden}
+.soc-lnk::before{content:'';position:absolute;inset:0;background:var(--g);transform:scaleY(0);transform-origin:bottom;transition:transform .3s cubic-bezier(.22,1,.36,1);z-index:0}
+.soc-lnk:hover::before{transform:scaleY(1)}
+.soc-lnk svg{width:22px;height:22px;position:relative;z-index:1;transition:color .2s}
+.soc-lnk:hover{border-color:var(--g);transform:translateY(-3px);box-shadow:0 8px 24px rgba(175,209,54,.25)}
+.soc-lnk:hover svg{color:#000}
+
+/* FOOTER */
+footer{border-top:1px solid rgba(255,255,255,.05);padding:28px 60px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.foot-copy{font-size:10px;font-weight:600;letter-spacing:.08em;color:rgba(255,255,255,.2)}
+.foot-nav{display:flex;gap:16px;align-items:center;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.2)}
+.foot-nav a:hover{color:#fff}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-left{padding:120px 32px 60px}
+  .hero-right{display:none}
+  .navbar,.navbar.scrolled{padding:18px 32px;padding-right:32px}
+  .nav-links{position:fixed;top:0;right:-100%;bottom:0;width:260px;background:rgba(0,0,0,.97);backdrop-filter:blur(20px);flex-direction:column;justify-content:center;align-items:center;gap:36px;transition:right .4s cubic-bezier(.22,1,.36,1);border-left:1px solid rgba(175,209,54,.1)}
+  .nav-links.open{right:0}
+  .nav-links a{font-size:13px}
+  .nav-hamburger{display:flex}
+  .sec{padding:70px 32px}
+  .divider{margin:0 32px}
+  .about-layout{grid-template-columns:1fr;gap:40px}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .social-grid{grid-template-columns:1fr 1fr}
+  .brand-grid{grid-template-columns:1fr}
+  .partners-sub{padding:0 32px}
+  footer{padding:24px 32px}
+}
+@media(max-width:520px){
+  .svc-grid,.why-grid,.social-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-f" id="curf"></div>
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <a href="#" class="nav-logo">
+    <svg height="38" viewBox="0 0 686.58 203.93" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#fff" d="M61.26,17.92c23.45,0,42.07,13.63,48.81,33.71H87.79A30.35,30.35,0,0,0,61.26,37C43.23,37,30.48,50,30.48,68.48S43.23,100,61.26,100A30.35,30.35,0,0,0,87.79,85.34h22.28c-6.74,20.08-25.36,33.71-48.81,33.71-30,0-51.3-21-51.3-50.57S31.21,17.92,61.26,17.92Z"/>
+      <path fill="#fff" d="M156.24,64.82c-8.35,0-13.92,5.42-13.92,13.63v39.14H123.26V78.3c0-18.9,13.93-32.54,33-32.54Z"/>
+      <path fill="#fff" d="M197,45.76c21.11,0,36.35,15.4,36.35,36.65a36.8,36.8,0,0,1-.44,5.13H180.42a17.79,17.79,0,0,0,29.47,7.33h21.54c-4.54,14.95-17.88,24.18-34.44,24.18-21.26,0-36.35-15.24-36.35-36.64C160.64,61.16,175.88,45.76,197,45.76Zm16.42,29.17a17.27,17.27,0,0,0-16.13-10.11c-7.33,0-13.34,4-16,10.11Z"/>
+      <path fill="#fff" d="M278.05,66.29A16.86,16.86,0,1,0,294.9,83.14V75.08H314v13c0,7.32,4.54,11.87,12.16,11.87v19c-9.53,0-17.73-3.66-23.3-9.67a36.07,36.07,0,0,1-24.77,9.67,35.91,35.91,0,1,1,0-71.82h56.57v-19h19.06v19H367.6V66.29H353.68V84.9c0,8.21,5.57,13.63,13.92,13.63v19.06c-19.05,0-33-13.63-33-32.54V66.29Z"/>
+      <path fill="#fff" d="M399.85,25.24a11.73,11.73,0,1,1-23.45,0,11.73,11.73,0,0,1,23.45,0Zm-21.25,22h19v70.36h-19Z"/>
+      <path fill="#fff" d="M427.41,47.23l17.73,42.36,17.74-42.36h21L453.2,117.59H437.08L406.45,47.23Z"/>
+      <path fill="#fff" d="M520.92,45.76c21.11,0,36.35,15.4,36.35,36.65a35.33,35.33,0,0,1-.44,5.13H504.36a17.78,17.78,0,0,0,29.46,7.33h21.55c-4.55,14.95-17.88,24.18-34.45,24.18-21.25,0-36.35-15.24-36.35-36.64C484.57,61.16,499.82,45.76,520.92,45.76Zm16.42,29.17a17.27,17.27,0,0,0-16.12-10.11c-7.33,0-13.34,4-16,10.11Z"/>
+      <path fill="#fff" d="M602,64.82c-8.36,0-13.93,5.42-13.93,13.63v39.14H569V78.3c0-18.9,13.92-32.54,33-32.54Z"/>
+      <path fill="#fff" d="M651.23,72.88c0-5.71-5-9.53-12.61-9.53-6,0-10.26,2.64-10.26,6.31,0,11.58,46.46,14.51,46.46,47.93H655.77c0-21-46.47-19.64-46.47-47.93,0-13.78,12.76-23.9,30.2-23.9,18.17,0,30.78,11.14,30.78,27.12Z"/>
+      <path fill="#c8dc57" d="M631.29,108.21a10.8,10.8,0,0,1-11.14,10.84,10.64,10.64,0,0,1-10.85-10.84,10.8,10.8,0,0,1,10.85-11.14A11,11,0,0,1,631.29,108.21Z"/>
+      <text fill="#fff" font-size="57" font-family="sans-serif" font-weight="300" transform="translate(226.24 182.45)">AGENCY</text>
+    </svg>
+  </a>
+  <button class="nav-hamburger" id="hbg" aria-label="Menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="blob-wrap">
+    <div class="blob blob1" id="b1"></div>
+    <div class="blob blob2" id="b2"></div>
+    <div class="blob blob3" id="b3"></div>
+  </div>
+  <div class="hero-noise"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow"><span>Cairo, Egypt · Est. 2014</span></div>
+    <h1 class="hero-hl">We Don't<br>Do Average.<br>We Do <em>#1.</em></h1>
+    <p class="hero-sub">Your competitors are online. Your brand is invisible. That ends today.</p>
+    <div class="hero-actions">
+      <a href="#work" class="btn">See Our Work</a>
+      <a href="#contact" class="hero-link">Let's Talk →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-big-text hbt1">CREATIVE</div>
+    <div class="hero-big-text hbt2">+</div>
+    <div class="hero-big-text hbt3">CONTRO</div>
+    <div class="hero-stats">
+      <div class="stat-card"><div class="stat-num">10+</div><div class="stat-lbl">Years Experience</div></div>
+      <div class="stat-card"><div class="stat-num">200+</div><div class="stat-lbl">Projects Done</div></div>
+      <div class="stat-card"><div class="stat-num">#1</div><div class="stat-lbl">Our Standard</div></div>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WORK -->
+<section class="sec" id="work">
+  <div class="bg-blob" style="top:-80px;right:-80px;width:500px;height:500px;background:radial-gradient(circle,rgba(175,209,54,.12) 0%,transparent 70%)"></div>
+  <div class="sec-content">
+    <span class="sec-num rev">02</span>
+    <h2 class="sec-title rev">Our Work</h2>
+    <div class="work-tabs">
+      <button class="wtab active" data-t="social">Social Media Design</button>
+      <button class="wtab" data-t="branding">Branding Projects</button>
+    </div>
+    <div class="wpanel active" id="tp-social">
+      <p class="work-intro rev">Scroll-stopping content built for the feed. Every post is designed to convert.</p>
+      <div class="social-grid">
+        <div class="ph-card rev" style="--d:.00s"><img src="assets/social/post-1.webp" alt="Post 1" loading="lazy" onerror="this.remove()">Coming Soon</div>
+        <div class="ph-card rev" style="--d:.08s"><img src="assets/social/post-2.webp" alt="Post 2" loading="lazy" onerror="this.remove()">Coming Soon</div>
+        <div class="ph-card rev" style="--d:.16s"><img src="assets/social/post-3.webp" alt="Post 3" loading="lazy" onerror="this.remove()">Coming Soon</div>
+        <div class="ph-card rev" style="--d:.24s"><img src="assets/social/post-4.webp" alt="Post 4" loading="lazy" onerror="this.remove()">Coming Soon</div>
+        <div class="ph-card rev" style="--d:.32s"><img src="assets/social/post-5.webp" alt="Post 5" loading="lazy" onerror="this.remove()">Coming Soon</div>
+        <div class="ph-card rev" style="--d:.40s"><img src="assets/social/post-6.webp" alt="Post 6" loading="lazy" onerror="this.remove()">Coming Soon</div>
+      </div>
+    </div>
+    <div class="wpanel" id="tp-branding">
+      <p class="work-intro rev">Identity systems that make brands unforgettable. Strategy meets aesthetics.</p>
+      <div class="brand-grid">
+        <div class="brand-card rev" style="--d:.00s"><span class="brand-lbl">Branding</span><div class="brand-img-wrap"><img src="assets/branding/project-1.webp" alt="Project 1" loading="lazy" onerror="this.remove()">Coming Soon</div><div class="brand-name">Project Name</div></div>
+        <div class="brand-card rev" style="--d:.10s"><span class="brand-lbl">Branding</span><div class="brand-img-wrap"><img src="assets/branding/project-2.webp" alt="Project 2" loading="lazy" onerror="this.remove()">Coming Soon</div><div class="brand-name">Project Name</div></div>
+        <div class="brand-card rev" style="--d:.20s"><span class="brand-lbl">Branding</span><div class="brand-img-wrap"><img src="assets/branding/project-3.webp" alt="Project 3" loading="lazy" onerror="this.remove()">Coming Soon</div><div class="brand-name">Project Name</div></div>
+        <div class="brand-card rev" style="--d:.30s"><span class="brand-lbl">Branding</span><div class="brand-img-wrap"><img src="assets/branding/project-4.webp" alt="Project 4" loading="lazy" onerror="this.remove()">Coming Soon</div><div class="brand-name">Project Name</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="bg-blob" style="bottom:-100px;left:-80px;width:550px;height:550px;background:radial-gradient(circle,rgba(175,209,54,.1) 0%,transparent 70%)"></div>
+  <div class="bg-word" style="font-size:clamp(120px,16vw,200px);color:rgba(175,209,54,.045);right:-20px;top:10px">DESIGN</div>
+  <div class="sec-content">
+    <span class="sec-num rev">03</span>
+    <h2 class="sec-title rev">What We Do</h2>
+    <div class="svc-grid">
+      <div class="svc-card rev" style="--d:.00s"><div class="svc-icon"><svg viewBox="0 0 36 36" fill="none"><path d="M6 30L18 6l12 24" stroke="#AFD136" stroke-width="2.2" stroke-linecap="round"/><line x1="10" y1="22" x2="26" y2="22" stroke="#AFD136" stroke-width="2.2" stroke-linecap="round"/></svg></div><h3>Graphic Design</h3><p>Visuals that stop the scroll and start conversations</p></div>
+      <div class="svc-card rev" style="--d:.05s"><div class="svc-icon"><svg viewBox="0 0 36 36" fill="none"><path d="M18 3L33 12v12L18 33 3 24V12Z" stroke="#AFD136" stroke-width="2.2" stroke-linejoin="round"/><path d="M18 11l8 5v5l-8 5-8-5v-5Z" stroke="#AFD136" stroke-width="2" stroke-linejoin="round"/></svg></div><h3>Brand Identity</h3><p>Full identity systems — logo, colors, typography, soul</p></div>
+      <div class="svc-card rev" style="--d:.10s"><div class="svc-icon"><svg viewBox="0 0 36 36" fill="none"><rect x="3" y="7" width="30" height="20" rx="2" stroke="#AFD136" stroke-width="2.2"/><path d="M9 14l6 6 6-4 7 6" stroke="#AFD136" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 29l-2 4M24 29l2 4M8 33h20" stroke="#AFD136" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Web Development</h3><p>Fast, beautiful, functional websites that convert</p></div>
+      <div class="svc-card rev" style="--d:.15s"><div class="svc-icon"><svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="14" stroke="#AFD136" stroke-width="2.2"/><circle cx="18" cy="18" r="5" stroke="#AFD136" stroke-width="2"/><path d="M18 4v9M18 23v9M4 18h9M23 18h9" stroke="#AFD136" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Strategy &amp; Consulting</h3><p>Data-backed strategy from invisible to #1</p></div>
+      <div class="svc-card rev" style="--d:.20s"><div class="svc-icon"><svg viewBox="0 0 36 36" fill="none"><rect x="6" y="9" width="24" height="18" rx="3" stroke="#AFD136" stroke-width="2.2"/><circle cx="18" cy="18" r="5" stroke="#AFD136" stroke-width="2"/><circle cx="27" cy="12" r="2" fill="#AFD136"/></svg></div><h3>Content Creation</h3><p>Content that speaks your brand's language fluently</p></div>
+      <div class="svc-card rev" style="--d:.25s"><div class="svc-icon"><svg viewBox="0 0 36 36" fill="none"><rect x="4" y="4" width="12" height="12" rx="2" stroke="#AFD136" stroke-width="2.2"/><rect x="20" y="4" width="12" height="12" rx="2" stroke="#AFD136" stroke-width="2.2"/><rect x="4" y="20" width="12" height="12" rx="2" stroke="#AFD136" stroke-width="2.2"/><rect x="20" y="20" width="12" height="12" rx="2" stroke="#AFD136" stroke-width="2.2"/></svg></div><h3>Social Media Mgmt</h3><p>We handle your presence so you focus on business</p></div>
+      <div class="svc-card rev" style="--d:.30s"><div class="svc-icon"><svg viewBox="0 0 36 36" fill="none"><polyline points="3,30 10,19 17,24 24,12 33,7" stroke="#AFD136" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="3" y1="33" x2="33" y2="33" stroke="#AFD136" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Paid Ads &amp; Media Buying</h3><p>Every pound tracked, optimized, and converted</p></div>
+      <div class="svc-card rev" style="--d:.35s"><div class="svc-icon"><svg viewBox="0 0 36 36" fill="none"><rect x="3" y="7" width="30" height="22" rx="2" stroke="#AFD136" stroke-width="2.2"/><path d="M14 7l-2-4h12l-2 4" stroke="#AFD136" stroke-width="2" stroke-linecap="round"/><path d="M15 20l8-4v8Z" fill="#AFD136"/></svg></div><h3>Media Production</h3><p>Reels, shoots, and videos that make people stop</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHY -->
+<section class="sec" id="why">
+  <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(175,209,54,.06) 0%,transparent 50%,rgba(175,209,54,.04) 100%);pointer-events:none;z-index:0"></div>
+  <div class="bg-word" style="font-size:clamp(140px,18vw,220px);color:rgba(175,209,54,.045);right:-20px;top:50%;transform:translateY(-50%)">WHY</div>
+  <div class="sec-content">
+    <span class="sec-num rev">04</span>
+    <h2 class="sec-title rev">Why Creativers?</h2>
+    <div class="why-grid">
+      <div class="why-card rev" style="--d:.00s">
+        <svg class="why-ico" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="7" stroke="#AFD136" stroke-width="2.5"/><path d="M24 6v4M24 38v4M6 24h4M38 24h4M9.51 9.51l2.83 2.83M35.66 35.66l2.83 2.83M38.49 9.51l-2.83 2.83M12.34 35.66l-2.83 2.83" stroke="#AFD136" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="24" r="13" stroke="rgba(175,209,54,.2)" stroke-width="1.5" stroke-dasharray="4 3"/></svg>
+        <h3>System-Driven</h3><p>Every idea has a process behind it</p>
+      </div>
+      <div class="why-card rev" style="--d:.10s">
+        <svg class="why-ico" viewBox="0 0 48 48" fill="none"><path d="M28 4L14 26h10L20 44l14-22H24Z" fill="rgba(175,209,54,.12)" stroke="#AFD136" stroke-width="2.5" stroke-linejoin="round"/></svg>
+        <h3>Relentless</h3><p>We run 10 ads if 1 doesn't work</p>
+      </div>
+      <div class="why-card rev" style="--d:.20s">
+        <svg class="why-ico" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="6" fill="rgba(175,209,54,.18)" stroke="#AFD136" stroke-width="2.5"/><ellipse cx="24" cy="24" rx="20" ry="8" stroke="#AFD136" stroke-width="2" stroke-dasharray="3 2" transform="rotate(-30 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="8" stroke="rgba(175,209,54,.3)" stroke-width="1.5" transform="rotate(30 24 24)"/><circle cx="38" cy="16" r="2.5" fill="#AFD136"/></svg>
+        <h3>Beyond Galaxy Thinking</h3><p>Not out-of-the-box. Out-of-the-galaxy</p>
+      </div>
+      <div class="why-card rev" style="--d:.30s">
+        <svg class="why-ico" viewBox="0 0 48 48" fill="none"><path d="M24 6c0 0 10 10 10 20 0 6-4.5 12-10 12S14 32 14 26C14 16 24 6 24 6Z" fill="rgba(175,209,54,.12)" stroke="#AFD136" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 20c0 0 5 5 5 9 0 3-2.2 5-5 5s-5-2-5-5c0-4 5-9 5-9Z" fill="#AFD136" opacity=".6"/><path d="M24 27c0 0 2 2 2 4a2 2 0 01-4 0c0-2 2-4 2-4Z" fill="#AFD136"/></svg>
+        <h3>Forever Fire</h3><p>Year 1 or Year 10 — same energy, same results</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(to right,rgba(175,209,54,.07) 0%,transparent 55%);pointer-events:none;z-index:0"></div>
+  <div class="sec-content">
+    <span class="sec-num rev">05</span>
+    <div class="about-layout">
+      <div>
+        <h2 class="about-hl rev">Born from<br>Creativity.<br>Built on<br><span class="green">Controversy.</span></h2>
+      </div>
+      <div class="about-right">
+        <div class="about-bg-n">05</div>
+        <p class="about-body rev">Creativers isn't your typical agency. We're designers, strategists, and content creators who refuse to settle for #2. Founded by a graphic designer with 10 years of experience and a portfolio that proves it — we exist for one reason: to make your brand the loudest in the room.</p>
+        <p class="about-body rev" style="--d:.15s">No vague promises. No recycled ideas. Just results.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PARTNERS -->
+<section class="sec" id="partners" style="padding-bottom:20px">
+  <div class="sec-content">
+    <span class="sec-num rev">06</span>
+    <h2 class="sec-title rev" style="margin-bottom:12px">Trusted By</h2>
+    <p class="partners-sub rev">Brands that chose to be #1</p>
+  </div>
+</section>
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="m-item"><img src="assets/partners/partner-1.png" alt="Partner 1" loading="lazy"></div>
+    <div class="m-item"><img src="assets/partners/partner-2.png" alt="Partner 2" loading="lazy"></div>
+    <div class="m-item"><img src="assets/partners/partner-3.png" alt="Partner 3" loading="lazy"></div>
+    <div class="m-item"><img src="assets/partners/partner-4.png" alt="Partner 4" loading="lazy"></div>
+    <div class="m-item"><img src="assets/partners/partner-5.png" alt="Partner 5" loading="lazy"></div>
+    <div class="m-item"><img src="assets/partners/partner-6.png" alt="Partner 6" loading="lazy"></div>
+    <div class="m-item"><img src="assets/partners/partner-7.png" alt="Partner 7" loading="lazy"></div>
+    <div class="m-item"><img src="assets/partners/partner-8.png" alt="Partner 8" loading="lazy"></div>
+    <div class="m-item"><img src="assets/partners/partner-1.png" alt="Partner 1" loading="lazy"></div>
+    <div class="m-item"><img src="assets/partners/partner-2.png" alt="Partner 2" loading="lazy"></div>
+    <div class="m-item"><img src="assets/partners/partner-3.png" alt="Partner 3" loading="lazy"></div>
+    <div class="m-item"><img src="assets/partners/partner-4.png" alt="Partner 4" loading="lazy"></div>
+    <div class="m-item"><img src="assets/partners/partner-5.png" alt="Partner 5" loading="lazy"></div>
+    <div class="m-item"><img src="assets/partners/partner-6.png" alt="Partner 6" loading="lazy"></div>
+    <div class="m-item"><img src="assets/partners/partner-7.png" alt="Partner 7" loading="lazy"></div>
+    <div class="m-item"><img src="assets/partners/partner-8.png" alt="Partner 8" loading="lazy"></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section class="sec contact-sec" id="contact">
+  <div class="bg-blob" style="top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(175,209,54,.12) 0%,transparent 65%)"></div>
+  <div style="position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden">
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;border:1px solid rgba(175,209,54,.04);border-radius:50%"></div>
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:500px;height:500px;border:1px solid rgba(175,209,54,.06);border-radius:50%"></div>
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:300px;height:300px;border:1px solid rgba(175,209,54,.09);border-radius:50%"></div>
+  </div>
+  <div style="position:relative;z-index:1">
+    <span class="sec-num rev" style="text-align:center;display:block">07</span>
+    <h2 class="contact-hl rev">Ready to Be <span class="green">#1?</span></h2>
+    <p class="contact-sub rev">Stop watching your competitors grow. Let's talk.</p>
+    <div style="text-align:center"><a href="https://wa.me/201060709721" target="_blank" rel="noopener" class="btn btn-cta rev">Book a Free Strategy Call</a></div>
+    <div class="contact-details rev">
+      <div class="c-item">📍 <span>42 Ankara Street, Sheraton Al Matar, El Nozha, Cairo, Egypt</span></div>
+      <div class="c-item">📞 <a href="tel:+201060709721">+20 106 070 9721</a></div>
+      <div class="c-item">✉️ <a href="mailto:info@creativers.agency">info@creativers.agency</a></div>
+    </div>
+    <div class="social-row rev">
+      <!-- Facebook -->
+      <a href="https://facebook.com/creativers.agency" target="_blank" rel="noopener" aria-label="Facebook" class="soc-lnk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+        </svg>
+      </a>
+      <!-- LinkedIn -->
+      <a href="https://linkedin.com/company/creativers-agency" target="_blank" rel="noopener" aria-label="LinkedIn" class="soc-lnk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+          <rect x="2" y="9" width="4" height="12"/>
+          <circle cx="4" cy="4" r="2"/>
+        </svg>
+      </a>
+      <!-- TikTok -->
+      <a href="https://tiktok.com/@creativers.agency" target="_blank" rel="noopener" aria-label="TikTok" class="soc-lnk">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.24 8.24 0 0 0 4.84 1.56V6.79a4.85 4.85 0 0 1-1.07-.1z"/>
+        </svg>
+      </a>
+      <!-- Instagram -->
+      <a href="https://instagram.com/creativers.agency" target="_blank" rel="noopener" aria-label="Instagram" class="soc-lnk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+      </a>
+      <!-- WhatsApp -->
+      <a href="https://wa.me/201060709721" target="_blank" rel="noopener" aria-label="WhatsApp" class="soc-lnk">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="#"><svg height="30" viewBox="0 0 686.58 203.93" xmlns="http://www.w3.org/2000/svg"><path fill="#fff" d="M61.26,17.92c23.45,0,42.07,13.63,48.81,33.71H87.79A30.35,30.35,0,0,0,61.26,37C43.23,37,30.48,50,30.48,68.48S43.23,100,61.26,100A30.35,30.35,0,0,0,87.79,85.34h22.28c-6.74,20.08-25.36,33.71-48.81,33.71-30,0-51.3-21-51.3-50.57S31.21,17.92,61.26,17.92Z"/><path fill="#c8dc57" d="M631.29,108.21a10.8,10.8,0,0,1-11.14,10.84,10.64,10.64,0,0,1-10.85-10.84,10.8,10.8,0,0,1,10.85-11.14A11,11,0,0,1,631.29,108.21Z"/><text fill="#fff" font-size="57" font-family="sans-serif" font-weight="300" transform="translate(226.24 182.45)">AGENCY</text></svg></a>
+  <p class="foot-copy">© 2025 Creativers Agency. All rights reserved.</p>
+  <nav class="foot-nav"><a href="#work">Work</a><span>·</span><a href="#services">Services</a><span>·</span><a href="#about">About</a><span>·</span><a href="#contact">Contact</a></nav>
+</footer>
+
+<script>
+// Cursor
+const cur=document.getElementById('cur'),curf=document.getElementById('curf');
+let mx=0,my=0,fx=0,fy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function anim(){fx+=(mx-fx)*.1;fy+=(my-fy)*.1;curf.style.left=fx+'px';curf.style.top=fy+'px';requestAnimationFrame(anim)})();
+document.querySelectorAll('a,button,.svc-card,.why-card,.stat-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='6px';cur.style.height='6px';curf.style.width='46px';curf.style.height='46px'});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';curf.style.width='32px';curf.style.height='32px'});
+});
+
+// Navbar
+window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60),{passive:true});
+
+// Hamburger
+const hbg=document.getElementById('hbg'),nl=document.getElementById('navLinks');
+hbg.addEventListener('click',()=>{
+  const o=nl.classList.toggle('open');
+  const s=hbg.querySelectorAll('span');
+  s[0].style.transform=o?'rotate(45deg) translate(4px,4.5px)':'';
+  s[1].style.opacity=o?'0':'';
+  s[2].style.transform=o?'rotate(-45deg) translate(4px,-4.5px)':'';
+});
+nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nl.classList.remove('open');hbg.querySelectorAll('span').forEach(s=>{s.style.transform='';s.style.opacity=''})}));
+
+// Hero blob parallax
+const b1=document.getElementById('b1'),b2=document.getElementById('b2'),b3=document.getElementById('b3');
+let bx=0,by=0,bcx=0,bcy=0;
+document.getElementById('hero').addEventListener('mousemove',e=>{
+  const r=e.currentTarget.getBoundingClientRect();
+  bx=(e.clientX-r.left)/r.width-.5;
+  by=(e.clientY-r.top)/r.height-.5;
+});
+(function ab(){bcx+=(bx-bcx)*.06;bcy+=(by-bcy)*.06;
+  b1.style.transform=`translate(${bcx*70}px,${bcy*50}px)`;
+  b2.style.transform=`translate(${-bcx*60}px,${-bcy*40}px)`;
+  b3.style.transform=`translate(${bcx*90}px,${-bcy*70}px)`;
+  requestAnimationFrame(ab);
+})();
+
+// Reveal
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -20px 0px'});
+document.querySelectorAll('.rev').forEach(el=>obs.observe(el));
+
+// Tabs
+document.querySelectorAll('.wtab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.wtab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.wpanel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    const p=document.getElementById('tp-'+tab.dataset.t);
+    p.classList.add('active');
+    p.querySelectorAll('.rev').forEach(el=>{el.classList.remove('vis');setTimeout(()=>obs.observe(el),50)});
+  });
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-70,behavior:'smooth'})}
+  });
+});
+</script>
+</body>
+</html>
